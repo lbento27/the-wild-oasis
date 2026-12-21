@@ -10,8 +10,8 @@ export function useUpdateUser() {
   const { mutate: updateUser, isLoading: isUpdating } = useMutation({
     mutationFn: updateCurrentUser,
     onSuccess: ({ user }) => {
-      //queryClient.setQueryData(["user"], user);
-      queryClient.invalidateQueries(["user"]);
+      queryClient.setQueryData(["user"], user);
+      //queryClient.invalidateQueries(["user"]);
       toast.success("User account successfully updated");
     },
     onError: (error) => {
