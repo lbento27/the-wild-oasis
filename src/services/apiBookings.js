@@ -60,7 +60,8 @@ export async function getBooking(id) {
   return data;
 }
 
-// Returns all BOOKINGS that are were created after the given date. Useful to get bookings created in the last 30 days, for example.
+// Returns all BOOKINGS that are were created after the given date. Useful to get bookings created in the last 30 days, for example. for the dashboard
+//date needs to be in ISO format date : ISOString
 export async function getBookingsAfterDate(date) {
   const { data, error } = await supabase
     .from("bookings")
@@ -76,7 +77,7 @@ export async function getBookingsAfterDate(date) {
   return data;
 }
 
-// Returns all STAYS that are were created after the given date
+// Returns all STAYS that are were created after the given date for the Dashboard
 export async function getStaysAfterDate(date) {
   const { data, error } = await supabase
     .from("bookings")
